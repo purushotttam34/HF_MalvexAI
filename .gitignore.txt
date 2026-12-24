@@ -1,0 +1,29 @@
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Dataset files
+*.csv
+*.xlsx
+*.parquet
+
+# Environment variables
+.env
+.env.*
+
+# Temporary files
+*.log
+.DS_Store
+
+# Build files
+node_modules/
+dist/
+build/
+
+# Large model files
+# Add model files here only if they exceed your GitHub hosting limits.

@@ -1,0 +1,25 @@
+{
+    "final_model": "Tuned Extra Trees Classifier",
+    "original_model": "Extra Trees Classifier",
+    "number_of_features": 54,
+    "target_column": "legitimate",
+    "label_mapping": {
+        "0": "Legitimate",
+        "1": "Malware"
+    },
+    "final_model_metrics": {
+        "accuracy": 0.9952,
+        "precision": 0.9898,
+        "recall": 0.9942,
+        "f1_score": 0.992,
+        "roc_auc": 0.9998
+    },
+    "best_parameters": {
+        "criterion": "entropy",
+        "max_depth": 30,
+        "max_features": 1.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 7,
+        "n_estimators": 352
+    }
+}

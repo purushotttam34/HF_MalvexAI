@@ -3,27 +3,63 @@
 venv/
 __pycache__/
 *.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Dataset files
-*.csv
-*.xlsx
-*.parquet
+# Datasets
+datasets/
+# Alternative (if you want to keep the folder + README):
+# datasets/*
+# !datasets/README.md
+# !datasets/.gitkeep
 
-# Environment variables
+# Common data & serialization formats (if datasets exist outside datasets/)
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.orc
+*.avro
+*.jsonl
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+
+# Environment & secrets
 .env
 .env.*
+!.env.example
 
-# Temporary files
+# Experiment tracking & caches
+wandb/
+mlruns/
+.cache/
+
+# Temporary & OS files
 *.log
+*.tmp
+*.bak
+*.swp
 .DS_Store
+Thumbs.db
 
-# Build files
+# Build & frontend files
 node_modules/
 dist/
 build/
 
-# Large model files
-# Add model files here only if they exceed your GitHub hosting limits.
+# Large model weights (ignore only files exceeding your Git/LFS limits)
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.bin

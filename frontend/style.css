@@ -32,3 +32,4 @@ small { display: block; color: #8aa4c8; margin-bottom: 24px; }
   position: fixed; left: 50%; transform: translateX(-50%); z-index: -1;
   top: calc(18vh + 23vw); height: 22vh; opacity: .75; pointer-events: none;
 }.safe { color: #14c617; background: transparent; } .malware { color: #ff4d6d; background: transparent; }
+.note { color: #ffd23f; }

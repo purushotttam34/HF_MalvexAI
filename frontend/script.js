@@ -41,14 +41,67 @@ function setup(name, path, render) {
 
 setup("scan", "/scan", (box, r) => {
   const bad = r.verdict === "malware";
-  show(box, bad ? "malware" : "safe", `${r.filename}: ${bad ? "Malware detected" : "No malware detected"}`);
+  const x = r.report;
+  const text = [
+    `Verdict: ${bad ? "Malware detected" : "No malware detected"}`,
+    `File: ${x.file_name}`,
+    `Size: ${x.size_bytes} bytes`,
+    `SHA-256: ${x.sha256}`,
+    `Scanned (UTC): ${x.scanned_at_utc}`,
+    `Architecture: ${x.architecture}`,
+    "",
+        "Top 5 features behind this score:",
+    ...x.top_features.map(f => `  ${f.feature} = ${f.value} (pushed toward ${f.pushed_toward})`),
+    "",
+    "Sections (entropy above 7 can suggest packing):",
+    ...x.sections.map(s => `  ${s.name}: ${s.entropy}`),
+    `Imported DLLs: ${x.imported_dlls.join(", ") || "none"}`
+  ].join("\n");
+  show(box, bad ? "malware" : "safe", text);
+
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "Download report";
+  button.onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
+    link.download = `MalvexAI-report-${x.file_name}.txt`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  box.append("\n", button);
 });
 
 setup("csv", "/predict", (box, r) => {
-  const rows = r.results.map((x, i) => `Row ${i + 1}: ${x.verdict === "malware" ? "Malware" : "No malware"}`);
-  let text = `${r.malware_count} of ${r.total} rows flagged as malware\n` + rows.join("\n");
-  if (r.total > rows.length) text += `\nShowing the first ${rows.length} rows.`;
-  show(box, r.malware_count ? "malware" : "safe", text);
+  const report = [];
+  show(box, "", "");
+  const line = (type, text) => {
+    const div = document.createElement("div");
+    div.className = type;
+    div.textContent = text;
+    box.append(div);
+    report.push(text);
+  };
+
+  line("note", "CSV analysis report");
+  line("note", `${r.malware_count} of ${r.total} rows flagged as malware`);
+  r.results.forEach((x, i) => {
+    const bad = x.verdict === "malware";
+    line(bad ? "malware" : "safe", `Row ${i + 1}: ${bad ? "Malware" : "No malware"}`);
+  });
+  if (r.total > r.results.length) line("note", `Showing the first ${r.results.length} rows.`);
+
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "Download report";
+  button.onclick = () => {
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([report.join("\n")], { type: "text/plain" }));
+    link.download = "MalvexAI-csv-report.txt";
+    link.click();
+    URL.revokeObjectURL(link.href);
+  };
+  box.append(button);
 });
 
 // Green code rain background

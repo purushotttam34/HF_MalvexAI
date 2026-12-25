@@ -21,8 +21,7 @@ def scan(path):
         pe = pefile.PE(data=path.read_bytes())
         result = classify(pd.DataFrame([extract(pe)]))[0]
         if result["verdict"] == "malware":
-            path.rename(path.with_name(path.name + ".blocked"))
-            alert(f"{path.name} was flagged and renamed to .blocked")
+                       alert(f"{path.name} looks like malware. Do not open it. Please block or delete it.")
         else:
             print(f"No malware detected: {path.name}", flush=True)
     except Exception as error:
@@ -33,14 +32,21 @@ def watch(folder):
     print(f"Watching {folder} (Ctrl+C to stop)", flush=True)
     last, done = {}, {}
     while True:
-        for path in folder.iterdir():
-            if path.suffix.lower() in (".exe", ".dll") and path.is_file():
+        for path in folder.rglob("*"):
+            if ".venv" in path.parts:
+                continue
+            try:
+                if path.suffix.lower() not in (".exe", ".dll") or not path.is_file():
+                    continue
                 info = path.stat()
-                state = (info.st_size, info.st_mtime)
-                if last.get(path) == state and done.get(path) != state:
-                    scan(path)
-                    done[path] = state
-                last[path] = state
+            except OSError:
+                continue  # file was moved, deleted or is not readable
+            state = (info.st_size, info.st_mtime)
+            # Scan only after the file has stopped changing, and only once
+            if last.get(path) == state and done.get(path) != state:
+                scan(path)
+                done[path] = state
+            last[path] = state
         time.sleep(2)
 
 if "--test" in sys.argv:

@@ -35,3 +35,6 @@ small { display: block; color: #8aa4c8; margin-bottom: 24px; }
 .note { color: #ffd23f; }
 .meter { float: right; width: 240px; max-width: 100%; margin: 0 0 10px 14px; }
 pre { padding: 12px; overflow-x: auto; border: 1px solid #00e5ff; text-align: left; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
+.stats div { flex: 1; min-width: 180px; padding: 16px; border: 1px solid #00e5ff; text-align: center; }
+.stats strong { display: block; font-size: 2rem; color: #00e5ff; }

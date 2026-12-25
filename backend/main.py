@@ -7,7 +7,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 import pefile
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 MODELS = Path(__file__).resolve().parent.parent / "models"
@@ -209,3 +209,36 @@ def scan(file: UploadFile = File(...)):
         raise HTTPException(400, "Not a valid or readable PE file")
     return {"filename": file.filename, **result,
             "report": report(pe, data, file.filename, features)}
+
+
+FEEDBACK = MODELS.parent / "feedback.csv"
+APPROVED = MODELS.parent / "approved_feedback.csv"
+DATASET = MODELS.parent / "dataset" / "validated_dataset.csv"
+# Fingerprints of the files already in the training dataset
+KNOWN_MD5 = set(pd.read_csv(DATASET, usecols=["md5"])["md5"]) if DATASET.exists() else set()
+
+
+def already_saved(sha256):
+    return any(path.exists() and sha256 in set(pd.read_csv(path, usecols=["sha256"])["sha256"])
+               for path in (FEEDBACK, APPROVED))
+
+
+@app.post("/feedback")
+def feedback(file: UploadFile = File(...), label: int = Form(...)):
+    if label not in (0, 1):  # 0 = malware, 1 = legitimate
+        raise HTTPException(400, "Label must be 0 or 1")
+    data = read_upload(file)
+    sha256 = hashlib.sha256(data).hexdigest()
+    if hashlib.md5(data).hexdigest() in KNOWN_MD5:
+        return {"status": "known"}
+    if already_saved(sha256):
+        return {"status": "duplicate"}
+    try:
+        features = extract(pefile.PE(data=data))
+    except Exception:
+        raise HTTPException(400, "Not a valid or readable PE file")
+    row = {"sha256": sha256, "legitimate": label,
+           **{name: features[name] for name in FEATURES}}
+    pd.DataFrame([row]).to_csv(FEEDBACK, mode="a", index=False,
+                               header=not FEEDBACK.exists())
+    return {"status": "saved"}

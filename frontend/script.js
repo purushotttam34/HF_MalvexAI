@@ -18,16 +18,26 @@ function show(box, type, text) {
   box.textContent = text;
 }
 
+function makePdf(text) {
+  const doc = new window.jspdf.jsPDF({ unit: "mm", format: "a4" });
+  doc.setFont("helvetica", "bold").setFontSize(16).text("MalvexAI Report", 15, 18);
+  doc.setFont("courier", "normal").setFontSize(10);
+  let y = 28;
+  for (const line of doc.splitTextToSize(text, 180)) {
+    if (y > 282) { doc.addPage(); y = 18; }
+    doc.text(line, 15, y);
+    y += 5;
+  }
+  return doc;
+}
+
 function addDownload(box, text, filename) {
   const button = document.createElement("button");
   button.className = "btn";
-  button.textContent = "Download report";
+  button.textContent = "Download PDF report";
   button.onclick = () => {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([text], { type: "text/plain" }));
-    link.download = filename;
-    link.click();
-    URL.revokeObjectURL(link.href);
+    if (!window.jspdf) return alert("The PDF library did not load. Check your internet connection and reload.");
+    makePdf(text).save(filename);
   };
   box.append("\n", button);
 }
@@ -56,10 +66,50 @@ function setup(name, path, render) {
   };
 }
 
+// ---------- Scan counter (saved in this browser) ----------
+let totalScans = Number(localStorage.getItem("totalScans")) || 0;
+$("totalScans").textContent = totalScans;
+function countScan() {
+  $("totalScans").textContent = ++totalScans;
+  localStorage.setItem("totalScans", totalScans);
+}
+
+// ---------- Feedback: saved to feedback.csv by the backend ----------
+function addFeedback(box, file, verdict) {
+  const row = document.createElement("div");
+  row.append("Was this result right? ");
+  const status = document.createElement("span");
+  const buttons = ["Correct", "Wrong"].map(answer => {
+    const button = document.createElement("button");
+    button.className = "btn";
+    button.textContent = answer;
+    button.onclick = async () => {
+      // label: 0 = malware, 1 = legitimate
+      const isMalware = (verdict === "malware") === (answer === "Correct");
+      const data = new FormData();
+      data.append("file", file);
+      data.append("label", isMalware ? 0 : 1);
+      buttons.forEach(b => (b.disabled = true));
+      try {
+        const res = await fetch(API + "/feedback", { method: "POST", body: data });
+        if (!res.ok) throw new Error();
+        status.textContent = "\n" + " Thank you for your feedback.";
+      } catch {
+        status.textContent = " Could not save. Please try again.";
+        buttons.forEach(b => (b.disabled = false));
+      }
+    };
+    return button;
+  });
+  row.append(...buttons, status);
+  box.append(row);
+}
+
 // ---------- File scan report ----------
 setup("scan", "/scan", (box, r) => {
   const bad = r.verdict === "malware";
   const x = r.report;
+  countScan();
   const text = [
     `Verdict: ${bad ? "Malware detected" : "No malware detected"}`,
     `File: ${x.file_name}`,
@@ -108,7 +158,8 @@ setup("scan", "/scan", (box, r) => {
   }
 
    
-  addDownload(box, text, `MalvexAI-report-${x.file_name}.txt`);
+  addDownload(box, text, `MalvexAI-report-${x.file_name}.pdf`);
+  addFeedback(box, $("scanFile").files[0], r.verdict);
 });
 
 // ---------- CSV report ----------
@@ -130,7 +181,7 @@ setup("csv", "/predict", (box, r) => {
     line(bad ? "malware" : "safe", `Row ${i + 1}: ${bad ? "Malware" : "No malware"}`);
   });
   if (r.total > r.results.length) line("note", `Showing the first ${r.results.length} rows.`);
-  addDownload(box, report.join("\n"), "MalvexAI-csv-report.txt");
+  addDownload(box, report.join("\n"), "MalvexAI-csv-report.pdf");
 });
 
 // ---------- Code rain background ----------

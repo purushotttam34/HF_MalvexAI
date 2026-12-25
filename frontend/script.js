@@ -1,5 +1,5 @@
 const API = "http://127.0.0.1:8000";
-const PAGES = ["home", "test", "threats", "help", "contact"];
+const PAGES = ["home", "test", "threats", "help", "contact", "download"];
 const $ = id => document.getElementById(id);
 
 // ---------- Pages: show the section named in the address, e.g. #test ----------

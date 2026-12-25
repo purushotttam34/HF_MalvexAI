@@ -4,10 +4,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "backend"))
 from main import classify, extract, pd, pefile, MAX_BYTES
 
 def alert(message):
+    if sys.platform == "win32":
+        import ctypes, os, threading
+        os.system("")  # turns on terminal colours
+        threading.Thread(target=ctypes.windll.user32.MessageBoxW,
+                         args=(0, message, "MalvexAI MALWARE ALERT", 0x1010)).start()
     print(f"\033[97;41m MALWARE ALERT \033[0m {message}\a", flush=True)
-    script = 'on run argv\ndisplay notification (item 1 of argv) with title "MalvexAI" sound name "Basso"\nend run'
-    subprocess.run(["osascript", "-e", script, message])
-
+    if sys.platform == "darwin":
+        script = 'on run argv\ndisplay notification (item 1 of argv) with title "MalvexAI" sound name "Basso"\nend run'
+        subprocess.run(["osascript", "-e", script, message])
+        
 def scan(path):
     try:
         if path.stat().st_size > MAX_BYTES:

@@ -8,26 +8,27 @@
 </head>
 <body>
   <canvas id="rain"></canvas>
+
   <header>
     <a class="logo" href="#home">&gt; MalvexAI_ : A product of The Digital Chor</a>
     <nav>
       <a href="#home">Home</a>
       <a href="#test">Test</a>
+      <a href="#threats">Threats</a>
       <a href="#help">Help</a>
       <a href="#contact">Contact</a>
+      <a href="#download">Download</a>
     </nav>
   </header>
 
   <main>
     <section class="page" id="home">
-      <h2>A simple tool to detect and prevent malwares.</h2>
-      <h2>This prototype checks 54 parameters of given file and gives 99.5% accurate results.</h2>
-      <p>This is the future if malware detection.
-        Our motto is "Prevention is better than cure".
-      </p>
-      <h2>Welcome to MalvexAI</h2>
+      <h1>Welcome to MalvexAI</h1>
+      <h2>Check Windows programs for signs of malware.</h2>
+      <p>This prototype reads 54 features of a file without running it. Our model scored 99.5% accuracy on a dataset test; scanning real files is still experimental.</p>
+      <p>Our motto: “Prevention is better than cure.”</p>
       <a class="btn" href="#test">Start testing</a>
-      <img class="bg-logo" src="Assets/Thief%20sticker.png" alt="Thief Sticker">
+      <img class="bg-logo" src="Assets/Thief%20sticker.png" alt="">
     </section>
 
     <section class="page" id="test">
@@ -35,17 +36,19 @@
       <input type="file" id="scanFile" accept=".exe,.dll">
       <button class="btn" id="scanBtn">Scan file</button>
       <div id="scanResult" aria-live="polite"></div>
-      <small>File scanning was tested on safe files.</small>
+      <small>Experimental: file scanning has had limited testing.</small>
 
       <h2>Check a CSV (54 PE features)</h2>
       <input type="file" id="csvFile" accept=".csv">
       <button class="btn" id="csvBtn">Check CSV</button>
       <div id="csvResult" aria-live="polite"></div>
-      <small>MalvexAi can predict with 99.5% accuracy.</small>
+      <small>99.5% accuracy is from the dataset test, not from real file scanning.</small>
     </section>
 
     <section class="page" id="threats">
       <h2>The problem: threats never stop</h2>
+      <h3>Malware detected in this session</h3>
+      <ul id="detected"></ul>
       <iframe src="https://cybermap.kaspersky.com/en/widget/dynamic/dark" title="Kaspersky live cyberthreat map" width="100%" height="420" frameborder="0"></iframe>
       <p>Source: Kaspersky Cyberthreat Real-Time Map.</p>
       <a class="btn" href="https://cybermap.kaspersky.com" target="_blank" rel="noopener">Open full map</a>
@@ -53,22 +56,30 @@
 
     <section class="page" id="help">
       <h2>Help</h2>
-      <h3>How to use MalvexAI :</h3>
-      <p>1. Open the Test page.</p>
-      <p>2. Choose a file.</p> 
-      <p>3. Press the button and read the verdict.</p>
-      <h5>This is still a prototype. With time more improvments are expected.</h5>
+      <h3>How to use MalvexAI</h3>
+      <ol>
+        <li>Open the Test page.</li>
+        <li>Choose a file.</li>
+        <li>Press the button and read the verdict.</li>
+      </ol>
+      <p>This is still a prototype. More improvements are planned.</p>
     </section>
 
     <section class="page" id="contact">
       <h2>Contact</h2>
       <p>Join us to create a secure future.</p>
-      <p>In case of any issues or suggestions, please contact "The Digital Chor".</p>
-      <h3>Your small help will be a great contribution for a secure future.</h3>
+      <p>For issues or suggestions, contact “The Digital Chor”.</p>
+      <h3>Your small help will be a great contribution to a secure future.</h3>
       <p>Contact us by email:</p>
       <button class="btn" type="button">Report an issue</button>
     </section>
+    <section class="page" id="download">
+      <h2>Download MalvexAI</h2>
+      <p>Source code with the Download Guard (prototype, set up on Mac through the terminal).</p>
+      <a class="btn" href="https://github.com/purushotttam34/HF_MalvexAI/archive/refs/heads/main.zip">Download ZIP</a>
+    </section>
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>

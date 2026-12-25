@@ -1,0 +1,46 @@
+import subprocess, sys, time
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / "backend"))
+from main import classify, extract, pd, pefile, MAX_BYTES
+
+def alert(message):
+    print(f"\033[97;41m MALWARE ALERT \033[0m {message}\a", flush=True)
+    script = 'on run argv\ndisplay notification (item 1 of argv) with title "MalvexAI" sound name "Basso"\nend run'
+    subprocess.run(["osascript", "-e", script, message])
+
+def scan(path):
+    try:
+        if path.stat().st_size > MAX_BYTES:
+            raise ValueError("over 100 MB")
+        pe = pefile.PE(data=path.read_bytes())
+        result = classify(pd.DataFrame([extract(pe)]))[0]
+        if result["verdict"] == "malware":
+            path.rename(path.with_name(path.name + ".blocked"))
+            alert(f"{path.name} was flagged and renamed to .blocked")
+        else:
+            print(f"No malware detected: {path.name}", flush=True)
+    except Exception as error:
+        print(f"Could not check {path.name}: {error}", flush=True)
+
+def watch(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    print(f"Watching {folder} (Ctrl+C to stop)", flush=True)
+    last, done = {}, {}
+    while True:
+        for path in folder.iterdir():
+            if path.suffix.lower() in (".exe", ".dll") and path.is_file():
+                info = path.stat()
+                state = (info.st_size, info.st_mtime)
+                if last.get(path) == state and done.get(path) != state:
+                    scan(path)
+                    done[path] = state
+                last[path] = state
+        time.sleep(2)
+
+if "--test" in sys.argv:
+    alert("SIMULATED test alert, no real malware")
+else:
+    try:
+        watch(Path(sys.argv[1] if len(sys.argv) > 1 else "watch").expanduser())
+    except KeyboardInterrupt:
+        print("Stopped")

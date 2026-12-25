@@ -1,4 +1,5 @@
 import hashlib
+import re
 from datetime import datetime, timezone
 import io
 from pathlib import Path
@@ -131,6 +132,21 @@ def top_features(features):
     return [{"feature": FEATURES[i], "value": round(float(row[0][i]), 2),
              "pushed_toward": "malware" if total[i] > 0 else "safe"} for i in best]
 
+ALIASES = {"numberofsections": "sectionsnb"}  # add other names with the same meaning
+
+def key(name):
+    return re.sub(r"[^a-z0-9]", "", str(name).lower())
+
+def convert(df):
+    known = {key(f): f for f in FEATURES}
+    df = df.rename(columns=lambda c: known.get(ALIASES.get(key(c), key(c)), c))
+    if df.columns.duplicated().any():
+        raise HTTPException(400, "Two columns match the same feature")
+    missing = [f for f in FEATURES if f not in df.columns]
+    if missing:
+        raise HTTPException(400, f"Incompatible dataset: {len(missing)} of {len(FEATURES)} features missing, e.g. {', '.join(missing[:5])}")
+    return df
+
 @app.get("/")
 def health():
     return {"status": "ok"}
@@ -140,13 +156,12 @@ def health():
 def predict(file: UploadFile = File(...)):
     data = read_upload(file)
     try:
-        sep = "|" if b"|" in data.split(b"\n", 1)[0] else ","
+        header = data.split(b"\n", 1)[0]
+        sep = max(["|", ",", ";", "\t"], key=lambda s: header.count(s.encode()))
         df = pd.read_csv(io.BytesIO(data), sep=sep, low_memory=False)
     except Exception:
         raise HTTPException(400, "Could not read the CSV")
-    missing = [c for c in FEATURES if c not in df.columns]
-    if missing:
-        raise HTTPException(400, f"Missing columns: {missing}")
+    df = convert(df)
     try:
         results = classify(df)
     except ValueError:
@@ -154,7 +169,6 @@ def predict(file: UploadFile = File(...)):
     return {"total": len(results),
             "malware_count": sum(r["verdict"] == "malware" for r in results),
             "results": results[:1000]}
-
 
 @app.post("/scan")
 def scan(file: UploadFile = File(...)):

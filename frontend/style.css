@@ -34,3 +34,4 @@ small { display: block; color: #8aa4c8; margin-bottom: 24px; }
 }.safe { color: #14c617; background: transparent; } .malware { color: #ff4d6d; background: transparent; }
 .note { color: #ffd23f; }
 .meter { float: right; width: 240px; max-width: 100%; margin: 0 0 10px 14px; }
+pre { padding: 12px; overflow-x: auto; border: 1px solid #00e5ff; text-align: left; }

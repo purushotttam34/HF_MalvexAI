@@ -154,3 +154,15 @@ function draw() {
 window.addEventListener("resize", resize);
 resize();
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(draw, 60);
+// Copy button for each command box
+document.querySelectorAll("pre").forEach(pre => {
+  const button = document.createElement("button");
+  button.className = "btn";
+  button.textContent = "Copy";
+  button.onclick = async () => {
+    await navigator.clipboard.writeText(pre.textContent.trim());
+    button.textContent = "Copied!";
+    setTimeout(() => (button.textContent = "Copy"), 1500);
+  };
+  pre.before(button);
+});

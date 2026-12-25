@@ -73,10 +73,29 @@
       <p>Contact us by email:</p>
       <button class="btn" type="button">Report an issue</button>
     </section>
+
     <section class="page" id="download">
-      <h2>Download MalvexAI</h2>
-      <p>Download Guard (prototype). Windows: install Python, unzip, then double-click run_guard_windows.bat. Mac: run guard.py in the terminal.</p>
+      <h2>Download MalvexAI Guard (prototype)</h2>
+      <p>It alerts you when a new .exe or .dll in Downloads is flagged, and renames it to .blocked. It does not replace antivirus.</p>
       <a class="btn" href="https://github.com/purushotttam34/HF_MalvexAI/archive/refs/heads/main.zip">Download ZIP</a>
+      <p>First install Python 3.11 or newer, then unzip the file.</p>
+
+      <h3>Windows</h3>
+      <p>Open the unzipped folder (the one containing guard.py), type powershell in the address bar, press Enter, then run:</p>
+      <pre>python -m venv .venv
+    .venv\Scripts\python -m pip install -r requirements.txt
+    .venv\Scripts\python guard.py "$HOME\Downloads"</pre>
+
+      <h3>Mac</h3>
+      <p>Open Terminal, type cd and a space, drag the unzipped folder onto the window, press Enter, then run:</p>
+      <pre>python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r requirements.txt
+    python guard.py ~/Downloads</pre>
+
+      <h3>Stop the guard (Windows and Mac)</h3>
+<p>Click the terminal window where it's running and press <kbd>Control</kbd> + <kbd>C</kbd>. On Mac, use Control, not Command.</p>
+<p>If Windows asks “Terminate batch job (Y/N)?”, type Y and press Enter.</p>
     </section>
   </main>
 

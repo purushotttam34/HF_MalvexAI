@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MalvexAI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="rain"></canvas>
+  <header>
+    <a class="logo" href="#home">&gt; MalvexAI_ : A product of The Digital Chor</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#test">Test</a>
+      <a href="#help">Help</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page" id="home">
+      <h2>A simple tool to detect and prevent malwares.</h2>
+      <h2>This prototype checks 54 parameters of given file and gives 99.5% accurate results.</h2>
+      <p>This is the future if malware detection.
+        Our motto is "Prevention is better than cure".
+      </p>
+      <h2>Welcome to MalvexAI</h2>
+      <a class="btn" href="#test">Start testing</a>
+      <img class="bg-logo" src="Assets/Thief%20sticker.png" alt="Thief Sticker">
+    </section>
+
+    <section class="page" id="test">
+      <h2>Scan a file</h2>
+      <input type="file" id="scanFile" accept=".exe,.dll">
+      <button class="btn" id="scanBtn">Scan file</button>
+      <div id="scanResult" aria-live="polite"></div>
+      <small>File scanning was tested on safe files.</small>
+
+      <h2>Check a CSV (54 PE features)</h2>
+      <input type="file" id="csvFile" accept=".csv">
+      <button class="btn" id="csvBtn">Check CSV</button>
+      <div id="csvResult" aria-live="polite"></div>
+      <small>MalvexAi can predict with 99.5% accuracy.</small>
+    </section>
+
+    <section class="page" id="help">
+      <h2>Help</h2>
+      <h3>How to use MalvexAI :</h3>
+      <p>1. Open the Test page.</p>
+      <p>2. Choose a file.</p> 
+      <p>3. Press the button and read the verdict.</p>
+      <h5>This is still a prototype. With time more improvments are expected.</h5>
+    </section>
+
+    <section class="page" id="contact">
+      <h2>Contact</h2>
+      <p>Join us to create a secure future.</p>
+      <p>In case of any issues or suggestions, please contact "The Digital Chor".</p>
+      <h3>Your small help will be a great contribution for a secure future.</h3>
+      <p>Contact us by email:</p>
+      <button class="btn" type="button">Report an issue</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

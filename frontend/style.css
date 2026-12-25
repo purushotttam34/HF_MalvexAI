@@ -1,0 +1,34 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #050816; color: #d6f6ff; font-family: Menlo, Consolas, monospace; line-height: 1.6; }
+#rain { position: fixed; inset: 0; z-index: -1; opacity: .35; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 18px 6%; background: #050816e6; border-bottom: 1px solid #00e5ff55; }
+a { color: #00e5ff; text-decoration: none; }
+.logo { font-weight: bold; font-size: 1.3rem; }
+nav { display: flex; gap: 8px; }
+nav a { padding: 4px 12px; border: 1px solid transparent; }
+nav a:hover, nav a.active { border-color: #00e5ff; box-shadow: 0 0 12px #00e5ff88; }
+.page { display: none; max-width: 700px; margin: 50px auto; padding: 30px; background: #0b1126ee; border: 1px solid #00e5ff; box-shadow: 0 0 35px #00e5ff44; }
+.page.show { display: block; }
+h1, h2 { color: #00e5ff; text-shadow: 0 0 10px #00e5ff; }
+h1 { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+input { display: block; width: 100%; padding: 14px; color: #d6f6ff; font: inherit; border: 1px dashed #00e5ff; }
+.btn { display: inline-block; margin: 14px 0; padding: 10px 22px; background: transparent; color: #00e5ff; border: 1px solid #00e5ff; font: inherit; cursor: pointer; }
+.btn:hover { background: #00e5ff; color: #050816; box-shadow: 0 0 20px #00e5ff; }
+.btn:disabled { opacity: .5; cursor: wait; }
+small { display: block; color: #8aa4c8; margin-bottom: 24px; }
+.box { padding: 14px; margin-bottom: 12px; border: 1px solid; max-height: 280px; overflow: auto; overflow-wrap: anywhere; white-space: pre-line; }
+.safe { color: #00e5ff; }
+.malware { color: #ff4d6d; }
+.error { color: #ffd23f; }
+#home { background: transparent; border: 0; box-shadow: none; text-align: center; margin-top: 45vh; }
+#home::before, #home::after {
+  position: fixed; left: 0; width: 100%; z-index: -1;
+  text-align: center; pointer-events: none;
+  opacity: .75; text-shadow: 0 0 30px currentColor;
+}
+#home::before { content: "MalvexAI"; top: 18vh; font-size: 15vw; font-weight: bold; line-height: 1; }
+#home::after { content: "The Digital Chor"; top: calc(18vh + 15vw); font-size: 5vw; }
+.bg-logo {
+  position: fixed; left: 50%; transform: translateX(-50%); z-index: -1;
+  top: calc(18vh + 23vw); height: 22vh; opacity: .75; pointer-events: none;
+}.safe { color: #14c617; background: transparent; } .malware { color: #ff4d6d; background: transparent; }
